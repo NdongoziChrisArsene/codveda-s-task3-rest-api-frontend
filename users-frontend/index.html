@@ -13,7 +13,6 @@
 
     <h1>User Manager</h1>
 
-    <!-- FORM: Add / Update User -->
     <div class="form-section">
       <h2 id="form-title">Add New User</h2>
       <input type="hidden" id="user-id" />
@@ -25,12 +24,10 @@
       </div>
     </div>
 
-    <!-- BUTTON: Load users -->
     <div class="load-section">
       <button id="load-btn" onclick="loadUsers()">Load Users</button>
     </div>
 
-    <!-- TABLE: Display users -->
     <div class="table-section">
       <table id="users-table">
         <thead>
@@ -42,12 +39,11 @@
           </tr>
         </thead>
         <tbody id="users-body">
-          <!-- Users will appear here dynamically -->
+
         </tbody>
       </table>
     </div>
 
-    <!-- MESSAGE: Success / Error feedback -->
     <div id="message" class="message"></div>
 
   </div>

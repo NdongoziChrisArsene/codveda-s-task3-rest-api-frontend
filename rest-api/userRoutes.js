@@ -2,12 +2,10 @@ const express = require('express');
 const router = express.Router();
 let users = require('./users'); 
 
-// READ ALL - GET /users  
 router.get('/', (req, res) => {
     res.status(200).json(users);
 });
 
-// READ ONE - GET /users/:id 
 router.get('/:id', (req, res) => {
     const user = users.find(u => u.id === parseInt(req.params.id));
 
@@ -18,7 +16,6 @@ router.get('/:id', (req, res) => {
     res.status(200).json(user);
 });
 
-// CREATE - POST /users 
 router.post('/', (req, res) => {
     if (!req.body) {
         return res.status(404).json({message: "Request body is missing"});
@@ -40,7 +37,6 @@ router.post('/', (req, res) => {
     res.status(201).json(newUser);
 });
 
-// UPDATE - PUT /users/:id 
 router.put('/:id', (req, res) => {
     const user = users.find(u => u.id === parseInt(req.params.id));
 
@@ -59,7 +55,6 @@ router.put('/:id', (req, res) => {
     res.status(200).json(user);
 });
 
-// DELETE - DELETE /users/:id 
 router.delete('/:id', (req, res) => {
     const index = users.findIndex(u => u.id === parseInt(req.params.id)); 
 
